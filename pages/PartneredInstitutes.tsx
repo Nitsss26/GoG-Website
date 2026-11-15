@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GraduationCap, X, ChevronLeft, ChevronRight, Building2, Users, Award, Handshake, Eye } from 'lucide-react';
+import { GraduationCap, X, ChevronLeft, ChevronRight, Building2, Users, Award, Handshake } from 'lucide-react';
 import GreenEmbers from '../components/ui/GreenEmbers';
 import PageSEO from '../components/PageSEO';
 
@@ -108,6 +108,23 @@ import IES_Logo from "./IES_Logo.png"
 import IES_Campus from "./IES_Campus.jpg"
 import IES_MoU from "./IES_MoU.jpeg"
 
+// New Partnered Institutes
+import AcropolisMou from "../New Partnered Institutes/Acropolis Group of Institutes, Indore.png";
+import AcropolisCampus from "../New Partnered Institutes/Acropolis Group of Institutes_campus.jfif";
+import AcropolisLogo from "../New Partnered Institutes/Acropolis Group of Institutes_Logo.jfif";
+
+import ChameliDeviMou from "../New Partnered Institutes/Chameli Devi Group of Institutions, Indore.png";
+import ChameliDeviCampus from "../New Partnered Institutes/Chameli Devi Group of Institutions_Campus.jfif";
+import ChameliDeviLogo from "../New Partnered Institutes/Chameli Devi Group of Institutions_Logo.jfif";
+
+import MalwaMou from "../New Partnered Institutes/Malwa Group of Institutes, Indore.png";
+import MalwaCampus from "../New Partnered Institutes/Malwa Group of Institutes_Campus.jfif";
+import MalwaLogo from "../New Partnered Institutes/Malwa Group of Institutes_Logo.jfif";
+
+import SVVVMou from "../New Partnered Institutes/Shri Vaishnav Vidyapeeth Vishwavidyalya, Indore.png";
+import SVVVCampus from "../New Partnered Institutes/Shri Vaishnav Vidyapeeth Vishwavidyalya_Campus.png";
+import SVVVLogo from "../New Partnered Institutes/Shri Vaishnav Vidyapeeth Vishwavidyalya_Logo.png";
+
 interface InstituteItem {
     images: {
         mou: string;
@@ -120,31 +137,63 @@ interface InstituteItem {
     location?: string;
 }
 
-// Original items - will be shuffled to separate similar institutes
+// Top 4 new institutes pinned first, previous institutes shifted by 4 places, remaining are shuffled
+const PINNED_INSTITUTE_NAMES = [
+    // Top 4 New Institutes
+    "Shri Vaishnav Vidyapeeth Vishwavidyalya, Indore",
+    "Acropolis Group of Institutes, Indore",
+    "Chameli Devi Group of Institutions, Indore",
+    "Malwa Group of Institutes, Indore",
+
+    // Shifted by 4 places (formerly 1st - 7th, now 5th - 11th)
+    "SAGE University, Bhopal",
+    "Bansal Group Of Institutions",
+    "SAGE University, Indore",
+    "Scope Global Skill University",
+    "Oriental University, Indore",
+    "Centurion University, AP",
+    "Barkatullah University, Bhopal",
+];
+
 const rawItems: InstituteItem[] = [
+    // 1st - 4th: Top 4 New Institutes
+    { images: { mou: SVVVMou, campus: SVVVCampus, event: SVVVLogo }, logo: SVVVLogo, name: "Shri Vaishnav Vidyapeeth Vishwavidyalya, Indore", category: "University", location: "Indore, MP" },
+    { images: { mou: AcropolisMou, campus: AcropolisCampus, event: AcropolisLogo }, logo: AcropolisLogo, name: "Acropolis Group of Institutes, Indore", category: "Acropolis", location: "Indore, MP" },
+    { images: { mou: ChameliDeviMou, campus: ChameliDeviCampus, event: ChameliDeviLogo }, logo: ChameliDeviLogo, name: "Chameli Devi Group of Institutions, Indore", category: "Chameli Devi", location: "Indore, MP" },
+    { images: { mou: MalwaMou, campus: MalwaCampus, event: MalwaLogo }, logo: MalwaLogo, name: "Malwa Group of Institutes, Indore", category: "Malwa", location: "Indore, MP" },
+
+    // 5th - 11th: Shifted by 4 places
+    // 5th: SAGE University, Bhopal
+    { images: { mou: SAGEMou, campus: SAGESlidePic2, event: SageSlidePic3 }, logo: SAGE, name: "SAGE University, Bhopal", category: "SAGE", location: "Bhopal, MP" },
+    // 6th: Bansal Group Of Institutions
+    { images: { mou: BGIMou, campus: BGISlidePic2, event: BgiSlidePic3 }, logo: BGI, name: "Bansal Group Of Institutions", category: "BGI", location: "Bhopal, MP" },
+    // 7th: SAGE University, Indore
+    { images: { mou: SAGEMou, campus: SAGEIndoreSlidePic2, event: SageSlidePic3 }, logo: SAGE, name: "SAGE University, Indore", category: "SAGE", location: "Indore, MP" },
+    // 8th: Scope Global Skill University
+    { images: { mou: SGSUMou, campus: SGSUSlidePic2, event: SGSUThirdPic }, logo: SGSU, name: "Scope Global Skill University", category: "University", location: "Bhopal, MP" },
+    // 9th: Oriental University, Indore
+    { images: { mou: OrientalUniversityMou, campus: OrientalUniversitySlidePic2, event: OrientalSlidePic3 }, logo: OrientalLogo, name: "Oriental University, Indore", category: "Oriental", location: "Indore, MP" },
+    // 10th: Centurion University, AP
+    { images: { mou: CenturionUniversityMou, campus: CUSLidePic2, event: CUSlidePic3 }, logo: CUTM, name: "Centurion University, AP", category: "Centurion", location: "Vizianagaram, AP" },
+    // 11th: Barkatullah University, Bhopal
+    { images: { mou: BUMou, campus: BUSlidePic2, event: BuSlidePic3 }, logo: BU, name: "Barkatullah University, Bhopal", category: "University", location: "Bhopal, MP" },
+
+    // Remaining institutes
     { images: { mou: MGUMou, campus: MGUSlidePic2, event: MguSlidePic3 }, logo: MGU, name: "Mahatma Gandhi University", category: "University", location: "Meghalaya" },
     { images: { mou: EICT_IITG_Mou, campus: IITGuwahatiSlidePic2, event: IitGuwahatiSlidePic3 }, logo: EICT_IITG, name: "E&ICT, IIT Guwahati", category: "IIT", location: "Guwahati, Assam" },
     { images: { mou: DYPatilMou, campus: DYPatilSlidePic2, event: DyPatilSlidePic3 }, logo: DY_Patil, name: "Dr. DY Patil COEI, Pune", category: "University", location: "Pune, Maharashtra" },
     { images: { mou: GYANVEERMou, campus: GYANVEER_SLIDE, event: GYANVEER_LOGO }, logo: GYANVEER_LOGO, name: "Gyanveer University, Sagar", category: "University", location: "Sagar, MP" },
     { images: { mou: OrientalMou, campus: OrientalSlidePic2, event: OrientalSlidePic3 }, logo: OrientalLogo, name: "Oriental Group of Institutions", category: "Oriental", location: "Bhopal, MP" },
-    { images: { mou: OrientalUniversityMou, campus: OrientalUniversitySlidePic2, event: OrientalSlidePic3 }, logo: OrientalLogo, name: "Oriental University, Indore", category: "Oriental", location: "Indore, MP" },
     { images: { mou: SGUMou, campus: SAMlidePic2, event: SamSlidePic3 }, logo: SGU, name: "SAM Global University", category: "University", location: "Bhopal, MP" },
-    { images: { mou: SAGEMou, campus: SAGESlidePic2, event: SageSlidePic3 }, logo: SAGE, name: "SAGE University, Bhopal", category: "SAGE", location: "Bhopal, MP" },
     { images: { mou: AssamDowntownMou, campus: ADTUSlidePic2, event: AdtuSlidePic3 }, logo: AdtU, name: "Assam Downtown University", category: "Northeast", location: "Guwahati, Assam" },
     { images: { mou: DonBoscoMou, campus: DonBoscoSlidePic2, event: DonBoscoSlidePic3 }, logo: DonBosco, name: "Assam Don Bosco University", category: "Northeast", location: "Guwahati, Assam" },
-    { images: { mou: SAGEMou, campus: SAGEIndoreSlidePic2, event: SageSlidePic3 }, logo: SAGE, name: "SAGE University, Indore", category: "SAGE", location: "Indore, MP" },
-    { images: { mou: CenturionUniversityMou, campus: CUSLidePic2, event: CUSlidePic3 }, logo: CUTM, name: "Centurion University, AP", category: "Centurion", location: "Vizianagaram, AP" },
-    { images: { mou: BGIMou, campus: BGISlidePic2, event: BgiSlidePic3 }, logo: BGI, name: "Bansal Group Of Institutions", category: "BGI", location: "Bhopal, MP" },
-    { images: { mou: BUMou, campus: BUSlidePic2, event: BuSlidePic3 }, logo: BU, name: "Barkatullah University, Bhopal", category: "University", location: "Bhopal, MP" },
     { images: { mou: CUOrissaMou, campus: CUOrissaSlidePic2, event: CUSlidePic3 }, logo: CUTM, name: "Centurion University, Odisha", category: "Centurion", location: "Bhubaneswar, Odisha" },
-    { images: { mou: SGSUMou, campus: SGSUSlidePic2, event: SGSUThirdPic }, logo: SGSU, name: "Scope Global Skill University", category: "University", location: "Bhopal, MP" },
     { images: { mou: MGIMou, campus: MGISlidePic2, event: MgiSlidePic3 }, logo: MGI, name: "Millennium Group Of Institutions", category: "MGI", location: "Bhopal, MP" },
     { images: { mou: TGIMou, campus: TGISlidePic2, event: TgiSlidePic3 }, logo: TGI, name: "Truba Group of Institutions", category: "TGI", location: "Bhopal, MP" },
     { images: { mou: SKITMMou, campus: SKITMSlidePic2, event: SkitmSlidePic3 }, logo: SKITM, name: "Shivajirao Kadam Institute", category: "Institute", location: "Indore, MP" },
     { images: { mou: SITMMou, campus: SITMSlidePic2, event: SitmSlidePic3 }, logo: SITM, name: "Scholars Institute of Technology", category: "Institute", location: "Gwalior, MP" },
     { images: { mou: SIRTMou, campus: SIRTSlidePic2, event: SirtSlidePic3 }, logo: SIRT, name: "Sagar Institute of Research & Technology", category: "SIRT", location: "Bhopal, MP" },
     { images: { mou: SIRTEMou, campus: SIRTSlidePic2, event: SIRTESlidePic3 }, logo: SIRTE, name: "SIRT Excellence", category: "SIRT", location: "Bhopal, MP" },
-
     { images: { mou: SITEMou, campus: SITESlidePic2, event: SITESlidePic3 }, logo: SITE, name: "SITE, Nathdwara", category: "Institute", location: "Nathdwara, Rajasthan" },
     { images: { mou: LNCTMou, campus: LNCTSLidePic2, event: LNCTThirdPic3 }, logo: LNCTLogo, name: "LNCT, Indore", category: "LNCT", location: "Indore, MP" },
     { images: { mou: WilliamCarreyMou, campus: WilliamCareySlidePic2, event: WilliamCareySlidePic3 }, logo: WCU, name: "William Carey University", category: "University", location: "Shillong, Meghalaya" },
@@ -161,6 +210,11 @@ function shuffleWithSeparation(items: InstituteItem[]): InstituteItem[] {
         categorized[item.category].push(item);
     });
 
+    // Also shuffle within each category
+    Object.values(categorized).forEach(categoryItems => {
+        categoryItems.sort(() => Math.random() - 0.5);
+    });
+
     const categories = Object.keys(categorized).sort(() => Math.random() - 0.5);
 
     let hasMore = true;
@@ -175,6 +229,20 @@ function shuffleWithSeparation(items: InstituteItem[]): InstituteItem[] {
     }
 
     return result;
+}
+
+// Function to keep the pinned institutes in exact order, and randomize the rest
+function getOrderedInstitutes(items: InstituteItem[]): InstituteItem[] {
+    const pinned: InstituteItem[] = [];
+    PINNED_INSTITUTE_NAMES.forEach(name => {
+        const found = items.find(i => i.name === name);
+        if (found) pinned.push(found);
+    });
+
+    const remaining = items.filter(i => !PINNED_INSTITUTE_NAMES.includes(i.name));
+    const shuffledRemaining = shuffleWithSeparation(remaining);
+
+    return [...pinned, ...shuffledRemaining];
 }
 
 // Simple rotating image component - only handles the image transition
@@ -206,8 +274,9 @@ const RotatingImage: React.FC<{ images: string[]; alt: string; className: string
 const PartneredInstitutes: React.FC = () => {
     const [selectedInstitute, setSelectedInstitute] = useState<InstituteItem | null>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const items = useMemo(() => shuffleWithSeparation([...rawItems]), []);
+    const items = useMemo(() => getOrderedInstitutes(rawItems), []);
 
     const openGallery = (item: InstituteItem) => {
         setSelectedInstitute(item);
@@ -215,7 +284,25 @@ const PartneredInstitutes: React.FC = () => {
     };
 
     const closeGallery = () => {
+        if (hoverTimeoutRef.current) {
+            clearTimeout(hoverTimeoutRef.current);
+            hoverTimeoutRef.current = null;
+        }
         setSelectedInstitute(null);
+    };
+
+    const handleCardMouseEnter = (item: InstituteItem) => {
+        if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+        hoverTimeoutRef.current = setTimeout(() => {
+            openGallery(item);
+        }, 120);
+    };
+
+    const handleCardMouseLeave = () => {
+        if (hoverTimeoutRef.current) {
+            clearTimeout(hoverTimeoutRef.current);
+            hoverTimeoutRef.current = null;
+        }
     };
 
     const nextImage = () => {
@@ -305,7 +392,12 @@ const PartneredInstitutes: React.FC = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: "-50px" }}
                                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                                onClick={() => openGallery(item)}
+                                onClick={() => {
+                                    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+                                    openGallery(item);
+                                }}
+                                onMouseEnter={() => handleCardMouseEnter(item)}
+                                onMouseLeave={handleCardMouseLeave}
                                 className="group cursor-pointer"
                             >
                                 <div className="relative bg-[#0A0A0A] border border-white/10 rounded-3xl overflow-hidden hover:border-[#34D562]/50 transition-all duration-500 hover:shadow-[0_0_50px_rgba(52,213,98,0.15)]">
@@ -317,14 +409,6 @@ const PartneredInstitutes: React.FC = () => {
                                             className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent" />
-
-                                        {/* View Button */}
-                                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                            <div className="px-6 py-3 bg-[#34D562] text-black font-bold rounded-full flex items-center gap-2 shadow-[0_0_30px_rgba(52,213,98,0.5)]">
-                                                <Eye size={18} />
-                                                View Gallery
-                                            </div>
-                                        </div>
                                     </div>
 
                                     {/* Content Section */}
