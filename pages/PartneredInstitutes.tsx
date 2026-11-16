@@ -23,7 +23,7 @@ import SITMMou from "../assets/Mou_New_Pics/SITM_Mou.webp";
 import SGUMou from "../assets/Mou_New_Pics/SAM.png";
 import BUMou from "../assets/Mou_New_Pics/BU_Mou.webp";
 import SIRTEMou from "../assets/Mou_New_Pics/SIRT-E_Mou.png";
-import SGSUMou from "../assets/Mou_New_Pics/SGSU MoU.png";
+import SGSUMou from "../assets/Mou_New_Pics/SGSU.jpeg";
 import OrientalMou from "../assets/Mou_New_Pics/Oriental Group.svg";
 import LNCTMou from "../assets/Mou_New_Pics/LNCT2.png";
 import OrientalUniversityMou from "../assets/Mou_New_Pics/OrientalUniversityMou.svg";
