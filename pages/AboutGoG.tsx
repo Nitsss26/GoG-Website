@@ -21,6 +21,7 @@ import AyushImg from '../assets/team/ayush-chauhan.jpg';
 import SachinImg from '../assets/team/sachin-kumar-gupta.png';
 import AniketImg from '../assets/team/Aniket_Chouhan.png';
 import AyushiPanwarImg from '../assets/team/Ayushi_Panwar.png';
+import AkanchhaImg from '../Akanchha_Patel.jfif';
 
 
 
@@ -74,7 +75,7 @@ const AboutGoG: React.FC = () => {
             quote: " Our Vision Is To Create A Modern-Day Gurukul That Provides You With The Skills, Resources, And Opportunities To Excel. We Are Committed To Ensuring That You Have Access To Quality Education And The Tools Needed To Succeed In Today's Competitive World.",
             highlight: "Stay Curious, Stay Committed, And Together, Let's Achieve Greatness.",
             badge: "Co-Founder & COO",
-            linkedin: "#"
+            linkedin: "https://www.linkedin.com/in/neeraj-sahu-geeksofgurukul?utm_source=share_via&utm_content=profile&utm_medium=member_android"
         },
     ];
 
@@ -302,26 +303,28 @@ const AboutGoG: React.FC = () => {
                         <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Management <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D562] to-[#28a74b]">Team</span></h2>
                     </motion.div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 max-w-[1600px] mx-auto px-4">
                         {/* Raj Kumar Sahoo */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="flex flex-col items-center text-center group bg-[#0F1310]/100 backdrop-blur-xl p-8 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
+                            className="flex flex-col items-center justify-between text-center group bg-[#0F1310]/100 backdrop-blur-xl p-5 xl:p-6 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
                         >
-                            <div className="relative w-64 h-64 mb-8 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500">
-                                <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
-                                <img src={RajImg} alt="Raj Kumar Sahoo" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                            <div className="flex flex-col items-center w-full">
+                                <div className="relative w-44 h-44 sm:w-48 sm:h-48 xl:w-56 xl:h-56 mb-6 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500 shadow-[0_0_20px_rgba(52,213,98,0.2)]">
+                                    <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
+                                    <img src={RajImg} alt="Raj Kumar Sahoo" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                                </div>
+                                <h3 className="text-base md:text-lg xl:text-xl font-bold text-white mb-2 whitespace-nowrap">Mr. Raj Kumar Sahoo</h3>
+                                <p className="text-[#34D562] font-mono text-xs xl:text-sm mb-4 uppercase tracking-wider font-semibold">Associate Director Business & Operations</p>
+                                <div className="relative max-w-sm px-2">
+                                    <Quote className="absolute -top-3 -left-2 text-[#34D562]/20 w-5 h-5" />
+                                    <p className="text-gray-400 italic relative z-10 text-xs sm:text-sm leading-relaxed min-h-[54px] flex items-center justify-center">"Driving growth through efficient operations and strategic partnerships."</p>
+                                </div>
                             </div>
-                            <h3 className="text-2xl font-bold text-white mb-2">Mr. Raj Kumar Sahoo</h3>
-                            <p className="text-[#34D562] font-mono text-xs mb-6 uppercase tracking-wider font-semibold">Associate Director Business & Operations</p>
-                            <div className="relative max-w-xl">
-                                <Quote className="absolute -top-3 -left-4 text-[#34D562]/20 w-6 h-6" />
-                                <p className="text-gray-400 italic relative z-10 leading-relaxed">"Driving growth through efficient operations and strategic partnerships."</p>
-                            </div>
-                            <a href="https://www.linkedin.com/in/raj-kumar-sahoo-b04688130/" target="_blank" rel="noopener noreferrer" className="mt-4 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
+                            <a href="https://www.linkedin.com/in/raj-kumar-sahoo-b04688130/" target="_blank" rel="noopener noreferrer" className="mt-6 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
                                 <Linkedin size={20} />
                             </a>
                         </motion.div>
@@ -332,19 +335,21 @@ const AboutGoG: React.FC = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="flex flex-col items-center text-center group bg-[#0F1310]/100 backdrop-blur-xl p-8 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
+                            className="flex flex-col items-center justify-between text-center group bg-[#0F1310]/100 backdrop-blur-xl p-5 xl:p-6 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
                         >
-                            <div className="relative w-64 h-64 mb-8 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500">
-                                <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
-                                <img src={VivekImg} alt="Mr Vivek Yadav" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                            <div className="flex flex-col items-center w-full">
+                                <div className="relative w-44 h-44 sm:w-48 sm:h-48 xl:w-56 xl:h-56 mb-6 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500 shadow-[0_0_20px_rgba(52,213,98,0.2)]">
+                                    <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
+                                    <img src={VivekImg} alt="Mr Vivek Yadav" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                                </div>
+                                <h3 className="text-base md:text-lg xl:text-xl font-bold text-white mb-2 whitespace-nowrap">Mr. Vivek Yadav</h3>
+                                <p className="text-[#34D562] font-mono text-xs xl:text-sm mb-4 uppercase tracking-wider font-semibold">HR Admin & Finance Head</p>
+                                <div className="relative max-w-sm px-2">
+                                    <Quote className="absolute -top-3 -left-2 text-[#34D562]/20 w-5 h-5" />
+                                    <p className="text-gray-400 italic relative z-10 text-xs sm:text-sm leading-relaxed min-h-[54px] flex items-center justify-center">"Building a culture of excellence and inclusivity for our team and students."</p>
+                                </div>
                             </div>
-                            <h3 className="text-2xl font-bold text-white mb-2">Mr. Vivek Yadav</h3>
-                            <p className="text-[#34D562] font-mono text-sm mb-6 uppercase tracking-wider font-semibold">HR Admin & Finance Head</p>
-                            <div className="relative max-w-xl">
-                                <Quote className="absolute -top-3 -left-4 text-[#34D562]/20 w-6 h-6" />
-                                <p className="text-gray-400 italic relative z-10 leading-relaxed">"Building a culture of excellence and inclusivity for our team and students."</p>
-                            </div>
-                            <a href="https://www.linkedin.com/in/vivek-yadav-b6aa0b298/" target="_blank" rel="noopener noreferrer" className="mt-4 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
+                            <a href="https://www.linkedin.com/in/vivek-yadav-b6aa0b298/" target="_blank" rel="noopener noreferrer" className="mt-6 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
                                 <Linkedin size={20} />
                             </a>
                         </motion.div>
@@ -355,19 +360,46 @@ const AboutGoG: React.FC = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 }}
-                            className="flex flex-col items-center text-center group bg-[#0F1310]/100 backdrop-blur-xl p-8 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
+                            className="flex flex-col items-center justify-between text-center group bg-[#0F1310]/100 backdrop-blur-xl p-5 xl:p-6 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
                         >
-                            <div className="relative w-64 h-64 mb-8 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500">
-                                <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
-                                <img src={NiteshImg} alt="Mr. Nitesh" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                            <div className="flex flex-col items-center w-full">
+                                <div className="relative w-44 h-44 sm:w-48 sm:h-48 xl:w-56 xl:h-56 mb-6 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500 shadow-[0_0_20px_rgba(52,213,98,0.2)]">
+                                    <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
+                                    <img src={NiteshImg} alt="Mr. Nitesh" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                                </div>
+                                <h3 className="text-base md:text-lg xl:text-xl font-bold text-white mb-2 whitespace-nowrap">Mr. Nitesh</h3>
+                                <p className="text-[#34D562] font-mono text-xs xl:text-sm mb-4 uppercase tracking-wider font-semibold">Technology & Marketing Head</p>
+                                <div className="relative max-w-sm px-2">
+                                    <Quote className="absolute -top-3 -left-2 text-[#34D562]/20 w-5 h-5" />
+                                    <p className="text-gray-400 italic relative z-10 text-xs sm:text-sm leading-relaxed min-h-[54px] flex items-center justify-center">"Building products to empower students and drive the growth of Bharat."</p>
+                                </div>
                             </div>
-                            <h3 className="text-2xl font-bold text-white mb-2">Mr. Nitesh</h3>
-                            <p className="text-[#34D562] font-mono text-sm mb-6 uppercase tracking-wider font-semibold">Technology & Marketing Head</p>
-                            <div className="relative max-w-xl">
-                                <Quote className="absolute -top-3 -left-4 text-[#34D562]/20 w-6 h-6" />
-                                <p className="text-gray-400 italic relative z-10 leading-relaxed">"Building products to empower students and drive the growth of Bharat."</p>
+                            <a href="https://www.linkedin.com/in/nitesh-shr-304539281/" target="_blank" rel="noopener noreferrer" className="mt-6 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
+                                <Linkedin size={20} />
+                            </a>
+                        </motion.div>
+
+                        {/* Akanchha Patel */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.4 }}
+                            className="flex flex-col items-center justify-between text-center group bg-[#0F1310]/100 backdrop-blur-xl p-5 xl:p-6 rounded-3xl border border-[#34D562]/30 hover:border-[#34D562]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(52,213,98,0.2)]"
+                        >
+                            <div className="flex flex-col items-center w-full">
+                                <div className="relative w-44 h-44 sm:w-48 sm:h-48 xl:w-56 xl:h-56 mb-6 rounded-full overflow-hidden border-4 border-[#34D562] transition-all duration-500 shadow-[0_0_20px_rgba(52,213,98,0.2)]">
+                                    <div className="absolute inset-0 bg-[#34D562]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay" />
+                                    <img src={AkanchhaImg} alt="Akanchha Patel" className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105" />
+                                </div>
+                                <h3 className="text-base md:text-lg xl:text-xl font-bold text-white mb-2 whitespace-nowrap">Ms. Akanchha Patel</h3>
+                                <p className="text-[#34D562] font-mono text-xs xl:text-sm mb-4 uppercase tracking-wider font-semibold">Placement & Internship Head</p>
+                                <div className="relative max-w-sm px-2">
+                                    <Quote className="absolute -top-3 -left-2 text-[#34D562]/20 w-5 h-5" />
+                                    <p className="text-gray-400 italic relative z-10 text-xs sm:text-sm leading-relaxed min-h-[54px] flex items-center justify-center">"Connecting talented students with meaningful career opportunities and empowering their journey."</p>
+                                </div>
                             </div>
-                            <a href="https://www.linkedin.com/in/nitesh-shr-304539281/" target="_blank" rel="noopener noreferrer" className="mt-4 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
+                            <a href="https://www.linkedin.com/in/akanchha-patel-80604695?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="mt-6 p-2 bg-[#34D562] hover:bg-[#28a74b] rounded-lg text-black transition-colors duration-300 shadow-lg">
                                 <Linkedin size={20} />
                             </a>
                         </motion.div>
