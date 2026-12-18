@@ -30,6 +30,8 @@ import ShriShivrajSinghChouhan from '../assets/Gov/Shri_Shivraj_Singh_Chouhan_Ji
 import ShriJishnuDevVarma from '../assets/Gov/Shri-Jishnu-Dev-Varma.jpg';
 // @ts-ignore
 import DrRamanSingh from '../assets/OurSocialImpact/Dr._Raman_Singh.jpg';
+// @ts-ignore
+import DrDhalSinghBisen from '../Dr. Dhal Singh Bisen.jpg';
 
 interface OfficialCardProps {
     image: string;
@@ -86,6 +88,11 @@ const GovernmentOfficialCard: React.FC<OfficialCardProps> = ({ image, name, desi
 
 const OurSocialImpact: React.FC = () => {
     const officials = [
+        {
+            image: DrDhalSinghBisen,
+            name: "Dr. Dhal Singh Bisen",
+            designation: "Hon'ble Governor of Uttarakhand"
+        },
         {
             image: ShriShivrajSinghChouhan,
             name: "Shri Shivraj Singh Chouhan",
